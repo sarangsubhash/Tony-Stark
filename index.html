@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TONY STARK — Engineer, Inventor &amp; Technology Leader</title>
+  <meta name="description" content="Interactive portfolio of Tony Stark: Engineer, Inventor, Entrepreneur & Technology Leader. Explore the Arc Reactor, Iron Man Armor Systems, J.A.R.V.I.S., and Iron Legion." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Oswald:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle custom HUD cursor halo -->
+  <div class="cursor-glow" aria-hidden="true"></div>
+
+  <!-- Top Navigation -->
+  <header class="site-header" id="siteHeader">
+    <nav class="nav-shell" aria-label="Primary Navigation">
+      <a href="#home" class="brand-mark" aria-label="Tony Stark Home">
+        <svg viewBox="0 0 48 48" width="34" height="34" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="starkEmblem" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ff3b4a" />
+              <stop offset="100%" stop-color="#b80d1d" />
+            </linearGradient>
+            <filter id="redGlow" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="2.5" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+          <polygon points="24,4 42,14 42,34 24,44 6,34 6,14" stroke="url(#starkEmblem)" stroke-width="2.4" fill="rgba(225,29,46,0.12)" filter="url(#redGlow)" />
+          <polygon points="24,13 35,31 13,31" stroke="#ff3b4a" stroke-width="2" fill="rgba(255,59,74,0.22)" />
+          <circle cx="24" cy="24.5" r="3.4" fill="#ffe8ea" filter="url(#redGlow)" />
+        </svg>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#experience" class="nav-link">Experience</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button type="button" class="cta-pill" id="openJarvisBtn" aria-label="Open J.A.R.V.I.S. Interactive Console">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>Ask J.A.R.V.I.S.</span>
+        </button>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle Menu" aria-expanded="false" aria-controls="navLinks">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ==================== HERO STAGE (CINEMATIC LAYERED POSTER) ==================== -->
+    <section id="home" class="hero-section" aria-label="Hero Showcase">
+      <div class="hero-frame" id="heroFrame">
+        <!-- Layer 0: Atmospheric Backdrop Images -->
+        <div class="hero-bg-layer" id="heroBgLayer">
+          <img src="assets/hero-bg-city.png" alt="" class="hero-bg-img active" data-slide="0" />
+          <img src="assets/project-arc-reactor.png" alt="" class="hero-bg-img" data-slide="1" />
+          <img src="assets/project-iron-legion.png" alt="" class="hero-bg-img" data-slide="2" />
+          <div class="hero-bg-vignette" aria-hidden="true"></div>
+          <div class="hero-grid-overlay" aria-hidden="true"></div>
+        </div>
+
+        <!-- Layer 1: Solid Back Display Title (Shows cleanly outside hero subject silhouette) -->
+        <div class="hero-title-layer hero-title-back" id="heroTitleBack" aria-hidden="true">
+          <div class="hero-eyebrow-tag" id="heroTag">MK-85</div>
+          <span class="hero-display-text" id="heroDisplayBack">IRON MAN</span>
+        </div>
+
+        <!-- Layer 2: Centered Hero Subject -->
+        <div class="hero-subject-layer" id="heroSubjectLayer">
+          <img src="assets/hero-armor-pod.png" alt="Iron Man powered armor suit in illuminated containment bay" class="hero-subject-img hero-subject-pod active" data-slide="0" />
+          <img src="assets/project-arc-reactor.png" alt="Arc Reactor compact clean-energy core" class="hero-subject-img hero-subject-orb" data-slide="1" />
+          <img src="assets/project-jarvis.png" alt="J.A.R.V.I.S. holographic AI interface" class="hero-subject-img hero-subject-orb" data-slide="2" />
+        </div>
+
+        <!-- Layer 3: Hollow Outlined Front Display Title (Overlaps hero subject crisply!) -->
+        <div class="hero-title-layer hero-title-front" id="heroTitleFront">
+          <h1 class="hero-display-text hero-display-outline" id="heroDisplayFront">IRON MAN</h1>
+        </div>
+
+        <!-- Hero Bottom Left: Origin / CV Micro Block -->
+        <div class="hero-info-card" id="heroInfoCard">
+          <span class="hero-mini-badge" id="heroMiniBadge">Profile</span>
+          <p class="hero-info-text" id="heroInfoText">
+            Tony Stark — visionary engineer, inventor, and CTO of Stark Industries pioneering clean energy, powered armor, robotics, and intelligent systems from Malibu, California.
+          </p>
+        </div>
+
+        <!-- Hero Bottom Right: Outlined Action + Red Carousel Controls -->
+        <div class="hero-controls">
+          <button type="button" class="hero-outline-btn" id="heroPrimaryAction">View Full CV</button>
+          <div class="hero-carousel-nav" aria-label="Hero slides">
+            <button type="button" class="carousel-arrow" id="heroPrevBtn" aria-label="Previous slide">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+            </button>
+            <div class="carousel-indicator" role="tablist" aria-label="Slide indicators">
+              <button type="button" class="indicator-seg active" data-goto="0" aria-label="Slide 1: Iron Man"></button>
+              <button type="button" class="indicator-seg" data-goto="1" aria-label="Slide 2: Arc Reactor"></button>
+              <button type="button" class="indicator-seg" data-goto="2" aria-label="Slide 3: Iron Legion"></button>
+            </div>
+            <button type="button" class="carousel-arrow" id="heroNextBtn" aria-label="Next slide">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Subtle scroll cue -->
+        <a href="#telemetry" class="hero-scroll-cue" aria-label="Scroll to portfolio details">
+          <span class="mono-label">STARK INDUSTRIES // SCROLL</span>
+          <span class="scroll-line"></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ==================== QUICK TELEMETRY BAR ==================== -->
+    <section id="telemetry" class="telemetry-strip" aria-label="Profile Highlights">
+      <div class="container telemetry-grid">
+        <div class="telemetry-item">
+          <span class="telemetry-label">IDENTITY</span>
+          <span class="telemetry-value">Tony Stark • American</span>
+        </div>
+        <div class="telemetry-item">
+          <span class="telemetry-label">BASE</span>
+          <span class="telemetry-value">Malibu, California</span>
+        </div>
+        <div class="telemetry-item">
+          <span class="telemetry-label">ROLE</span>
+          <span class="telemetry-value">Founder &amp; CTO, Stark Industries</span>
+        </div>
+        <div class="telemetry-item">
+          <span class="telemetry-label">EDUCATION</span>
+          <span class="telemetry-value">MIT — Engineering Studies</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ABOUT & INTERACTIVE REACTOR CORE ==================== -->
+    <section id="about" class="section about-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">01 // EXECUTIVE PROFILE</span>
+          <h2 class="section-title">ENGINEER. INVENTOR. <span class="text-accent">LEADER.</span></h2>
+          <p class="section-subtitle">
+            Engineer &bull; Inventor &bull; Entrepreneur &bull; Technology Leader
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-narrative reveal">
+            <div class="glass-panel">
+              <div class="panel-header-row">
+                <span class="mono-tag">PROFESSIONAL PROFILE</span>
+                <span class="status-pill"><span class="status-dot"></span> ACTIVE R&amp;D</span>
+              </div>
+              <p class="lead-copy">
+                Visionary engineer and business leader known for pioneering work in advanced energy systems, robotics, artificial intelligence, and next-generation engineering.
+              </p>
+              <div class="divider-line"></div>
+              <span class="mono-tag">PROFESSIONAL SUMMARY</span>
+              <p class="body-copy">
+                Inventor and entrepreneur with exceptional expertise in mechanical engineering, applied physics, clean-energy technology, robotics, and intelligent systems. Led the transformation of a major technology company and developed groundbreaking powered-armor and energy-platform concepts. Combines hands-on prototyping with strategic leadership, rapid problem-solving, and ambitious research and development.
+              </p>
+
+              <div class="edu-card">
+                <div class="edu-icon" aria-hidden="true">MIT</div>
+                <div>
+                  <span class="mono-tag">EDUCATION</span>
+                  <h3 class="edu-title">Massachusetts Institute of Technology (MIT) — Engineering studies</h3>
+                  <p class="edu-note">Fictional character profile; specific degree details are not stated here.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="strengths-block">
+              <span class="mono-tag">NOTABLE STRENGTHS</span>
+              <div class="strengths-chips" id="strengthsChips">
+                <button type="button" class="strength-chip active" data-strength="Strategic leadership">Strategic leadership</button>
+                <button type="button" class="strength-chip" data-strength="Creative problem-solving">Creative problem-solving</button>
+                <button type="button" class="strength-chip" data-strength="Rapid prototyping">Rapid prototyping</button>
+                <button type="button" class="strength-chip" data-strength="Technical communication">Technical communication</button>
+                <button type="button" class="strength-chip" data-strength="Innovation under pressure">Innovation under pressure</button>
+                <button type="button" class="strength-chip" data-strength="Cross-disciplinary collaboration">Cross-disciplinary collaboration</button>
+              </div>
+              <p class="strength-detail" id="strengthDetail">
+                Directing global R&amp;D teams and pivoting Stark Industries toward clean energy and advanced engineering platforms.
+              </p>
+            </div>
+          </div>
+
+          <!-- Interactive Arc Reactor Control Widget -->
+          <div class="reactor-panel glass-panel reveal" data-mode="standby" id="reactorPanel">
+            <div class="panel-header-row">
+              <span class="mono-tag">INTERACTIVE CORE DEMO</span>
+              <span class="mono-tag reactor-code" id="reactorCode">ARC // MK-CLEAN</span>
+            </div>
+
+            <div class="reactor-stage">
+              <svg viewBox="0 0 260 260" class="reactor-svg" aria-label="Interactive Arc Reactor visualizer">
+                <defs>
+                  <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#e8fbff" />
+                    <stop offset="35%" stop-color="#38e8ff" stop-opacity="0.85" />
+                    <stop offset="70%" stop-color="#0ea5e9" stop-opacity="0.2" />
+                    <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0" />
+                  </radialGradient>
+                </defs>
+                <circle cx="130" cy="130" r="118" fill="url(#coreGlow)" class="reactor-ambient" />
+                <circle cx="130" cy="130" r="102" stroke="rgba(255,255,255,0.14)" stroke-width="2" fill="rgba(10,12,18,0.85)" />
+                <circle cx="130" cy="130" r="94" stroke="rgba(212,175,55,0.45)" stroke-width="1.5" stroke-dasharray="14 8" fill="none" class="ring-spin-slow" />
+                <circle cx="130" cy="130" r="78" stroke="var(--reactor-color)" stroke-width="6" stroke-dasharray="18 10" fill="none" class="ring-spin-mid" />
+                <circle cx="130" cy="130" r="60" stroke="rgba(255,255,255,0.22)" stroke-width="2" fill="rgba(8,15,24,0.9)" />
+                <polygon points="130,82 174,158 86,158" stroke="var(--reactor-color)" stroke-width="3" fill="rgba(56,232,255,0.08)" class="reactor-tri" />
+                <polygon points="130,96 161,150 99,150" stroke="#ffffff" stroke-opacity="0.8" stroke-width="1.5" fill="var(--reactor-color)" fill-opacity="0.32" />
+                <circle cx="130" cy="132" r="14" fill="#ffffff" class="reactor-pupil" />
+              </svg>
+            </div>
+
+            <div class="reactor-modes" role="group" aria-label="Reactor power mode">
+              <button type="button" class="mode-btn active" data-reactor-mode="standby">Clean Idle</button>
+              <button type="button" class="mode-btn" data-reactor-mode="flight">Flight</button>
+              <button type="button" class="mode-btn" data-reactor-mode="overdrive">Overdrive</button>
+            </div>
+
+            <div class="reactor-metrics">
+              <div class="metric-box">
+                <span class="metric-label">CONCEPT</span>
+                <span class="metric-val" id="metricConcept">Clean Power</span>
+              </div>
+              <div class="metric-box">
+                <span class="metric-label">OUTPUT LOAD</span>
+                <span class="metric-val" id="metricOutput">32%</span>
+              </div>
+              <div class="metric-box">
+                <span class="metric-label">STABILITY</span>
+                <span class="metric-val" id="metricStability">99.9%</span>
+              </div>
+            </div>
+            <p class="reactor-caption">
+              Interactive conceptual readout illustrating compact energy-generation and power-management systems.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SELECTED PROJECTS & INNOVATIONS ==================== -->
+    <section id="projects" class="section projects-section">
+      <div class="container">
+        <div class="section-header-flex reveal">
+          <div>
+            <span class="section-kicker">02 // SELECTED INNOVATIONS</span>
+            <h2 class="section-title">FLAGSHIP <span class="text-accent">PROJECTS</span></h2>
+          </div>
+          <div class="filter-bar" role="tablist" aria-label="Filter projects">
+            <button type="button" class="filter-btn active" data-filter="all">All</button>
+            <button type="button" class="filter-btn" data-filter="energy">Energy</button>
+            <button type="button" class="filter-btn" data-filter="armor">Armor</button>
+            <button type="button" class="filter-btn" data-filter="ai">AI &amp; Software</button>
+            <button type="button" class="filter-btn" data-filter="robotics">Robotics</button>
+          </div>
+        </div>
+
+        <div class="active-skill-banner" id="activeSkillBanner" hidden>
+          <span>Filtering projects linked to skill: <strong id="activeSkillName"></strong></span>
+          <button type="button" class="clear-filter-link" id="clearSkillFilter">Reset</button>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid">
+          <!-- Arc Reactor -->
+          <article class="project-card reveal" data-project="arc-reactor" data-category="energy" data-skills="energy,physics,integration">
+            <div class="project-media">
+              <img src="assets/project-arc-reactor.png" alt="Arc Reactor compact high-output energy source" loading="lazy" />
+              <div class="project-media-overlay"></div>
+              <span class="project-badge">ENERGY // 01</span>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">Arc Reactor</h3>
+              <p class="project-desc">Compact energy-generation technology developed as a high-output power source.</p>
+              <div class="project-tags">
+                <span>Clean Energy</span>
+                <span>Power Management</span>
+                <span>Applied Physics</span>
+              </div>
+              <button type="button" class="card-inspect-btn" data-open-project="arc-reactor">
+                Inspect Blueprint
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Iron Man Armor Systems -->
+          <article class="project-card reveal" data-project="armor-systems" data-category="armor" data-skills="mechanical,physics,energy,integration,hci">
+            <div class="project-media">
+              <img src="assets/project-armor-bay.png" alt="Iron Man Armor Systems displayed in a dark glass engineering bay" loading="lazy" />
+              <div class="project-media-overlay"></div>
+              <span class="project-badge">ARMOR // 02</span>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">Iron Man Armor Systems</h3>
+              <p class="project-desc">A series of integrated wearable engineering platforms combining propulsion, materials science, sensors, and computing.</p>
+              <div class="project-tags">
+                <span>Propulsion</span>
+                <span>Materials Science</span>
+                <span>Onboard Computing</span>
+              </div>
+              <button type="button" class="card-inspect-btn" data-open-project="armor-systems">
+                Inspect Blueprint
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- J.A.R.V.I.S. -->
+          <article class="project-card reveal" data-project="jarvis" data-category="ai" data-skills="ai,hci,interfaces,integration">
+            <div class="project-media">
+              <img src="assets/project-jarvis.png" alt="J.A.R.V.I.S. holographic AI command interface" loading="lazy" />
+              <div class="project-media-overlay"></div>
+              <span class="project-badge">AI &amp; OS // 03</span>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">J.A.R.V.I.S.</h3>
+              <p class="project-desc">An advanced AI assistant designed to support analysis, system control, and engineering workflows.</p>
+              <div class="project-tags">
+                <span>Artificial Intelligence</span>
+                <span>HCI</span>
+                <span>System Control</span>
+              </div>
+              <button type="button" class="card-inspect-btn" data-open-project="jarvis">
+                Inspect Blueprint
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Iron Legion -->
+          <article class="project-card reveal" data-project="iron-legion" data-category="robotics" data-skills="robotics,ai,mechanical,integration">
+            <div class="project-media">
+              <img src="assets/project-iron-legion.png" alt="Iron Legion autonomous robotic support platforms" loading="lazy" />
+              <div class="project-media-overlay"></div>
+              <span class="project-badge">ROBOTICS // 04</span>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">Iron Legion</h3>
+              <p class="project-desc">Robotic platforms developed for coordinated support and specialized operations.</p>
+              <div class="project-tags">
+                <span>Automation</span>
+                <span>Coordinated Support</span>
+                <span>Robotics</span>
+              </div>
+              <button type="button" class="card-inspect-btn" data-open-project="iron-legion">
+                Inspect Blueprint
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <!-- Interactive Armor Evolution Strip -->
+        <div class="evolution-panel glass-panel reveal">
+          <div class="panel-header-row">
+            <div>
+              <span class="mono-tag">INTERACTIVE PLATFORM EXPLORER</span>
+              <h3 class="evolution-heading">Iron Man Armor Systems — Concept Iterations</h3>
+            </div>
+            <span class="mono-tag evo-stage-badge" id="evoStageBadge">STAGE 01 / 04</span>
+          </div>
+
+          <div class="evo-tabs" role="tablist" aria-label="Armor concept iterations">
+            <button type="button" class="evo-tab active" data-evo="0">01. Prototype</button>
+            <button type="button" class="evo-tab" data-evo="1">02. Flight Platform</button>
+            <button type="button" class="evo-tab" data-evo="2">03. Integrated Sensors</button>
+            <button type="button" class="evo-tab" data-evo="3">04. Coordinated Fleet</button>
+          </div>
+
+          <div class="evo-content" id="evoContent">
+            <div class="evo-text">
+              <h4 id="evoTitle">Rapid Mechanical Prototyping</h4>
+              <p id="evoDesc">First-principles fabrication integrating compact power delivery, protective plating, and hands-on structural iteration.</p>
+            </div>
+            <div class="evo-bars">
+              <div class="bar-row"><span>Propulsion Integration</span><div class="bar-track"><div class="bar-fill" id="barPropulsion" style="width: 45%"></div></div></div>
+              <div class="bar-row"><span>Power Management</span><div class="bar-track"><div class="bar-fill bar-gold" id="barPower" style="width: 60%"></div></div></div>
+              <div class="bar-row"><span>Onboard Computing</span><div class="bar-track"><div class="bar-fill bar-cyan" id="barCompute" style="width: 35%"></div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PROFESSIONAL EXPERIENCE ==================== -->
+    <section id="experience" class="section experience-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">03 // CAREER TRAJECTORY</span>
+          <h2 class="section-title">PROFESSIONAL <span class="text-accent">EXPERIENCE</span></h2>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-track" aria-hidden="true"></div>
+
+          <article class="timeline-item reveal">
+            <div class="timeline-node" aria-hidden="true"></div>
+            <div class="timeline-card glass-panel">
+              <div class="timeline-meta">
+                <span class="mono-tag">MALIBU / NEW YORK &bull; VARIOUS YEARS</span>
+                <span class="role-badge">EXECUTIVE LEADERSHIP</span>
+              </div>
+              <h3 class="timeline-role">Founder &amp; Chief Technology Officer</h3>
+              <p class="timeline-org">Stark Industries</p>
+              <ul class="timeline-list">
+                <li>Directed research and development across advanced engineering, energy, and defense-related technologies.</li>
+                <li>Advanced the company&rsquo;s transition toward cleaner energy and innovative technology solutions.</li>
+                <li>Led multidisciplinary teams of engineers, scientists, and technical specialists.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal">
+            <div class="timeline-node node-gold" aria-hidden="true"></div>
+            <div class="timeline-card glass-panel">
+              <div class="timeline-meta">
+                <span class="mono-tag">R&amp;D LABORATORY &bull; HANDS-ON ENGINEERING</span>
+                <span class="role-badge badge-gold">SYSTEMS ARCHITECTURE</span>
+              </div>
+              <h3 class="timeline-role">Independent Inventor &amp; Systems Engineer</h3>
+              <p class="timeline-org">Stark Workshop &amp; Applied Systems</p>
+              <ul class="timeline-list">
+                <li>Designed and iterated high-performance powered-armor systems integrating flight, protection, and onboard computing.</li>
+                <li>Developed compact energy-generation concepts and supporting power-management systems.</li>
+                <li>Built and tested robotics and AI-assisted systems, including the J.A.R.V.I.S. interface and related intelligent tools.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CORE TECHNICAL SKILLS ==================== -->
+    <section id="skills" class="section skills-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">04 // CAPABILITY MATRIX</span>
+          <h2 class="section-title">CORE TECHNICAL <span class="text-accent">SKILLS</span></h2>
+          <p class="section-subtitle">Click any discipline below to highlight related innovations in the Projects gallery.</p>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skills-column glass-panel reveal">
+            <div class="skills-col-header">
+              <span class="col-icon">01</span>
+              <h3>Engineering &amp; Science</h3>
+            </div>
+            <div class="skill-list">
+              <button type="button" class="skill-row" data-skill-key="mechanical" data-skill-label="Mechanical design and prototyping">
+                <span class="skill-name">Mechanical design and prototyping</span>
+                <span class="skill-link-hint">Filter &rarr;</span>
+              </button>
+              <button type="button" class="skill-row" data-skill-key="physics" data-skill-label="Applied physics and materials science">
+                <span class="skill-name">Applied physics and materials science</span>
+                <span class="skill-link-hint">Filter &rarr;</span>
+              </button>
+              <button type="button" class="skill-row" data-skill-key="energy" data-skill-label="Energy systems and power management">
+                <span class="skill-name">Energy systems and power management</span>
+                <span class="skill-link-hint">Filter &rarr;</span>
+              </button>
+              <button type="button" class="skill-row" data-skill-key="integration" data-skill-label="Systems integration and testing">
+                <span class="skill-name">Systems integration and testing</span>
+                <span class="skill-link-hint">Filter &rarr;</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="skills-column glass-panel reveal">
+            <div class="skills-col-header">
+              <span class="col-icon icon-gold">02</span>
+              <h3>Software &amp; Intelligent Systems</h3>
+            </div>
+            <div class="skill-list">
+              <button type="button" class="skill-row" data-skill-key="ai" data-skill-label="Artificial intelligence concepts">
+                <span class="skill-name">Artificial intelligence concepts</span>
+                <span class="skill-link-hint">Filter &rarr;</span>
+              </button>
+              <button type="button" class="skill-row" data-skill-key="hci" data-skill-label="Human-computer interaction">
+                <span class="skill-name">Human-computer interaction</span>
+                <span class="skill-link-hint">Filter &rarr;</span>
+              </button>
+              <button type="button" class="skill-row" data-skill-key="robotics" data-skill-label="Robotics and automation">
+                <span class="skill-name">Robotics and automation</span>
+                <span class="skill-link-hint">Filter &rarr;</span>
+              </button>
+              <button type="button" class="skill-row" data-skill-key="interfaces" data-skill-label="Advanced computing interfaces">
+                <span class="skill-name">Advanced computing interfaces</span>
+                <span class="skill-link-hint">Filter &rarr;</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CONTACT & CV PRINT ==================== -->
+    <section id="contact" class="section contact-section">
+      <div class="container">
+        <div class="contact-layout">
+          <div class="contact-info reveal">
+            <span class="section-kicker">05 // DIRECT CHANNEL</span>
+            <h2 class="section-title">INITIATE A <span class="text-accent">BRIEFING</span></h2>
+            <p class="body-copy">
+              Interested in clean-energy research, autonomous engineering collaborations, or speaking engagements? Dispatch a briefing request or open the formatted, print-ready CV dossier.
+            </p>
+            <div class="contact-meta-list">
+              <div class="meta-row">
+                <span class="mono-tag">LOCATION</span>
+                <span>Malibu, California</span>
+              </div>
+              <div class="meta-row">
+                <span class="mono-tag">ORGANIZATION</span>
+                <span>Stark Industries — R&amp;D Division</span>
+              </div>
+              <div class="meta-row">
+                <span class="mono-tag">SHORTCUT</span>
+                <span>Press <kbd>/</kbd> anywhere to launch J.A.R.V.I.S.</span>
+              </div>
+            </div>
+            <div class="contact-btns">
+              <button type="button" class="cta-pill" id="openCvBtn">Open Printable CV</button>
+              <button type="button" class="hero-outline-btn" id="openJarvisBtn2">Launch J.A.R.V.I.S.</button>
+            </div>
+          </div>
+
+          <form class="contact-form glass-panel reveal" id="contactForm" novalidate>
+            <div class="form-row">
+              <label for="senderName">Your Name</label>
+              <input type="text" id="senderName" name="name" placeholder="Dr. Helen Cho" required />
+            </div>
+            <div class="form-row">
+              <label for="senderEmail">Email Address</label>
+              <input type="email" id="senderEmail" name="email" placeholder="briefing@organization.org" required />
+            </div>
+            <div class="form-row">
+              <label for="senderTopic">Division / Topic</label>
+              <select id="senderTopic" name="topic">
+                <option value="Clean Energy & Arc Reactor">Clean Energy &amp; Arc Reactor</option>
+                <option value="Powered-Armor & Materials">Powered-Armor &amp; Materials</option>
+                <option value="AI & J.A.R.V.I.S. Interfaces">AI &amp; J.A.R.V.I.S. Interfaces</option>
+                <option value="Robotics & Iron Legion">Robotics &amp; Iron Legion</option>
+                <option value="Leadership / Speaking">Leadership / Speaking</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label for="senderMessage">Briefing Summary</label>
+              <textarea id="senderMessage" name="message" rows="4" placeholder="Outline your proposal or engineering challenge..." required></textarea>
+            </div>
+            <button type="submit" class="submit-btn">Transmit Briefing (Demo)</button>
+            <p class="form-feedback" id="formFeedback" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>TONY STARK</strong> &bull; Interactive Concept Portfolio
+      </div>
+      <p class="footer-disclaimer">
+        FICTIONAL CHARACTER CV &mdash; Prepared for creative / educational use. Details are a high-level interpretation of the Marvel Cinematic Universe character.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ==================== PROJECT BLUEPRINT MODAL ==================== -->
+  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalProjectTitle" hidden>
+    <div class="modal-shell">
+      <button type="button" class="modal-close" id="closeProjectModal" aria-label="Close modal">&times;</button>
+      <div class="modal-hero">
+        <img id="modalProjectImg" src="" alt="" />
+        <div class="modal-hero-shade"></div>
+        <div class="modal-hero-caption">
+          <span class="mono-tag" id="modalProjectBadge"></span>
+          <h3 id="modalProjectTitle"></h3>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div class="modal-tabs" role="tablist">
+          <button type="button" class="modal-tab active" data-mtab="overview">Overview</button>
+          <button type="button" class="modal-tab" data-mtab="architecture">Key Capabilities</button>
+          <button type="button" class="modal-tab" data-mtab="source">CV Reference</button>
+        </div>
+        <div class="modal-tab-panel" id="modalTabPanel"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== J.A.R.V.I.S. TERMINAL MODAL ==================== -->
+  <div class="modal-backdrop" id="jarvisModal" role="dialog" aria-modal="true" aria-labelledby="jarvisTitle" hidden>
+    <div class="jarvis-shell">
+      <div class="jarvis-header">
+        <div class="jarvis-title-group">
+          <span class="pulse-dot dot-cyan" aria-hidden="true"></span>
+          <div>
+            <h3 id="jarvisTitle">J.A.R.V.I.S.</h3>
+            <span class="mono-tag">INTERACTIVE CV ASSISTANT // DEMO</span>
+          </div>
+        </div>
+        <button type="button" class="modal-close" id="closeJarvisModal" aria-label="Close J.A.R.V.I.S. console">&times;</button>
+      </div>
+      <div class="jarvis-log" id="jarvisLog" aria-live="polite"></div>
+      <div class="jarvis-chips" id="jarvisChips">
+        <button type="button" class="j-chip" data-cmd="projects">Projects</button>
+        <button type="button" class="j-chip" data-cmd="experience">Experience</button>
+        <button type="button" class="j-chip" data-cmd="skills">Skills</button>
+        <button type="button" class="j-chip" data-cmd="education">Education</button>
+        <button type="button" class="j-chip" data-cmd="arc reactor">Arc Reactor</button>
+        <button type="button" class="j-chip" data-cmd="help">Help</button>
+      </div>
+      <form class="jarvis-input-row" id="jarvisForm">
+        <span class="prompt-glyph">&gt;_</span>
+        <input type="text" id="jarvisInput" placeholder="Ask about Tony's projects, experience, skills, or type 'help'..." autocomplete="off" />
+        <button type="submit" class="jarvis-send">Run</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== PRINTABLE CV MODAL ==================== -->
+  <div class="modal-backdrop" id="cvModal" role="dialog" aria-modal="true" aria-labelledby="cvModalTitle" hidden>
+    <div class="cv-modal-shell">
+      <div class="cv-toolbar no-print">
+        <span class="mono-tag" id="cvModalTitle">TONY STARK &bull; CV &bull; 1</span>
+        <div class="cv-toolbar-actions">
+          <button type="button" class="cta-pill" id="printCvBtn">Print / Save PDF</button>
+          <button type="button" class="modal-close" id="closeCvModal" aria-label="Close CV preview">&times;</button>
+        </div>
+      </div>
+      <div class="cv-paper" id="cvPaper">
+        <h1>TONY STARK</h1>
+        <p class="cv-subline">ENGINEER &bull; INVENTOR &bull; ENTREPRENEUR &bull; TECHNOLOGY LEADER</p>
+        <hr class="cv-gold-rule" />
+        <p><strong>Location:</strong> Malibu, California &nbsp;&nbsp; <strong>Nationality:</strong> American</p>
+        <p><strong>Professional profile:</strong> Visionary engineer and business leader known for pioneering work in advanced energy systems, robotics, artificial intelligence, and next-generation engineering.</p>
+
+        <h2>PROFESSIONAL SUMMARY</h2>
+        <p>Inventor and entrepreneur with exceptional expertise in mechanical engineering, applied physics, clean-energy technology, robotics, and intelligent systems. Led the transformation of a major technology company and developed groundbreaking powered-armor and energy-platform concepts. Combines hands-on prototyping with strategic leadership, rapid problem-solving, and ambitious research and development.</p>
+
+        <h2>PROFESSIONAL EXPERIENCE</h2>
+        <div class="cv-exp-head">
+          <strong>Founder &amp; Chief Technology Officer &mdash; Stark Industries</strong>
+          <span>Malibu / New York &bull; Various years</span>
+        </div>
+        <ul>
+          <li>Directed research and development across advanced engineering, energy, and defense-related technologies.</li>
+          <li>Advanced the company&rsquo;s transition toward cleaner energy and innovative technology solutions.</li>
+          <li>Led multidisciplinary teams of engineers, scientists, and technical specialists.</li>
+        </ul>
+
+        <div class="cv-exp-head">
+          <strong>Independent Inventor &amp; Systems Engineer</strong>
+        </div>
+        <ul>
+          <li>Designed and iterated high-performance powered-armor systems integrating flight, protection, and onboard computing.</li>
+          <li>Developed compact energy-generation concepts and supporting power-management systems.</li>
+          <li>Built and tested robotics and AI-assisted systems, including the J.A.R.V.I.S. interface and related intelligent tools.</li>
+        </ul>
+
+        <h2>SELECTED PROJECTS &amp; INNOVATIONS</h2>
+        <p><strong>Arc Reactor</strong> &mdash; Compact energy-generation technology developed as a high-output power source.</p>
+        <p><strong>Iron Man Armor Systems</strong> &mdash; A series of integrated wearable engineering platforms combining propulsion, materials science, sensors, and computing.</p>
+        <p><strong>J.A.R.V.I.S.</strong> &mdash; An advanced AI assistant designed to support analysis, system control, and engineering workflows.</p>
+        <p><strong>Iron Legion</strong> &mdash; Robotic platforms developed for coordinated support and specialized operations.</p>
+
+        <h2>CORE TECHNICAL SKILLS</h2>
+        <table class="cv-table">
+          <thead>
+            <tr>
+              <th>Engineering &amp; Science</th>
+              <th>Software &amp; Intelligent Systems</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Mechanical design and prototyping</td><td>Artificial intelligence concepts</td></tr>
+            <tr><td>Applied physics and materials science</td><td>Human-computer interaction</td></tr>
+            <tr><td>Energy systems and power management</td><td>Robotics and automation</td></tr>
+            <tr><td>Systems integration and testing</td><td>Advanced computing interfaces</td></tr>
+          </tbody>
+        </table>
+
+        <h2>EDUCATION</h2>
+        <p><strong>Massachusetts Institute of Technology (MIT) &mdash; Engineering studies</strong><br /><span class="cv-muted">Fictional character profile; specific degree details are not stated here.</span></p>
+
+        <h2>NOTABLE STRENGTHS</h2>
+        <p>Strategic leadership &bull; Creative problem-solving &bull; Rapid prototyping &bull; Technical communication &bull; Innovation under pressure &bull; Cross-disciplinary collaboration</p>
+
+        <hr class="cv-gold-rule cv-footer-rule" />
+        <p class="cv-muted">FICTIONAL CHARACTER CV &mdash; Prepared for creative / educational use. Details are a high-level interpretation of the Marvel Cinematic Universe character.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
